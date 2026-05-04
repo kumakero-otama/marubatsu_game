@@ -38,6 +38,7 @@ h1 {
     font-weight: bold;
 }
 
+/* 3x3のマス目の配置を決めている */
 #game {
     display: grid;
     grid-template-rows: repeat(3, 150px);
