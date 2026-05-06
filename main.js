@@ -21,7 +21,7 @@ for (let row = 0; row < 3; row++) {
                 window.location.reload(true); // 決着がついた後にクリックしたらリロード
             }
             putMark(row, col); // ○か×を置く
-            turn = turn * -1;
+            turn = turn * -1; //ターン交代
             check(); // ゲームの状態を確認
         });
     }
@@ -31,13 +31,13 @@ for (let row = 0; row < 3; row++) {
 function putMark(row, col) {
     const cell = document.querySelector(`#cell_${row}_${col}`);
     if (turn === 1) {  // 〇のターンだったら
-        cell.textContent = "〇";  // 画面のクリックされたマス目の部分に、〇というテキストを表示する
+        cell.textContent = " 〇 ";  // 画面のクリックされたマス目の部分に、〇というテキストを表示する
         cell.classList.add("o");  // CSSで、〇を表示するときの色の設定がoというクラスに書いてある。これを参照して表示するようにという意味
-        cell[row][col] = 1;  // cellsの値を書き換える
+        cells[row][col] = 1;  // cellsの値を書き換える
     } else {  // ×のターンだったら
-        cell.textContent = "✕";
+        cell.textContent = " ✕ ";
         cell.classList.add("x");
-        cell[row][col] = -1;
+        cells[row][col] = -1;
     }
 }
 
